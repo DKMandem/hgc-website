@@ -69,11 +69,11 @@ export function FooterSection() {
         <div className="md:col-span-2 lg:col-span-1">
           <div className="mb-[16px] flex flex-col gap-[10px]">
             <Image
-              src="/images/logo-berghansen-light.png"
+              src="/images/logo-berghansen-v2-white.png"
               alt="Berg Hansen"
-              width={203}
-              height={56}
-              className="h-[56px] w-auto object-contain object-left"
+              width={685}
+              height={308}
+              className="h-[48px] w-auto object-contain object-left"
             />
             <span className="font-sans text-[12px] font-light tracking-[1px] text-white/70">
               Great people build great companies

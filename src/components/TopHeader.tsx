@@ -81,28 +81,28 @@ export function TopHeader() {
             className="flex shrink-0 items-center"
             aria-label="Berg Hansen — Home"
           >
-            <span className="relative block h-[70px] w-[206px] shrink-0">
+            <span className="relative block h-[44px] w-[98px] shrink-0">
               {/* Light wordmark for the dark-green header state */}
               <Image
-                src="/images/logo-berghansen-light.png"
+                src="/images/logo-berghansen-v2-white.png"
                 alt="Berg Hansen"
-                width={206}
-                height={70}
+                width={685}
+                height={308}
                 priority
                 className={cn(
-                  "absolute inset-0 h-[70px] w-[206px] object-contain object-left transition-opacity duration-300 ease-[ease]",
+                  "absolute inset-0 h-[44px] w-[98px] object-contain object-left transition-opacity duration-300 ease-[ease]",
                   scrolled ? "opacity-0" : "opacity-100",
                 )}
               />
               {/* Dark-grey wordmark for the scrolled light-gray header state */}
               <Image
-                src="/images/logo-berghansen-darkgrey.png"
+                src="/images/logo-berghansen-v2-darkgrey.png"
                 alt=""
-                width={206}
-                height={70}
+                width={685}
+                height={308}
                 priority
                 className={cn(
-                  "absolute inset-0 h-[70px] w-[206px] object-contain object-left transition-opacity duration-300 ease-[ease]",
+                  "absolute inset-0 h-[44px] w-[98px] object-contain object-left transition-opacity duration-300 ease-[ease]",
                   scrolled ? "opacity-100" : "opacity-0",
                 )}
               />
