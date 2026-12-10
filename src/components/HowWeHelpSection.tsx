@@ -59,7 +59,7 @@ export function HowWeHelpSection() {
                 className={`flex flex-row items-start ${isLast ? "pb-0" : "pb-[28px]"}`}
               >
                 <span
-                  className="mr-[20px] w-[40px] shrink-0 font-[family-name:var(--font-montserrat)] text-[28px] font-normal text-[#3bdbb1]"
+                  className="mr-[20px] w-[40px] shrink-0 font-[family-name:var(--font-montserrat)] text-[28px] font-normal text-[#5aa89a]"
                   style={{ lineHeight: "47.6px", letterSpacing: "-1.4px" }}
                   aria-hidden="true"
                 >

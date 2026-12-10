@@ -32,7 +32,7 @@ const labelClass =
   "block text-[12px] font-medium uppercase tracking-[1px] text-[#124336] mb-[6px]";
 
 const inputClass =
-  "w-full bg-[#f5f5f5] border-0 rounded-[3px] px-[14px] py-[12px] font-[family-name:var(--font-plus-jakarta-sans)] text-[14px] text-[#124336] placeholder:text-[#124336]/60 focus:outline-none focus:ring-2 focus:ring-[#3bdbb1]";
+  "w-full bg-[#f5f5f5] border-0 rounded-[3px] px-[14px] py-[12px] font-[family-name:var(--font-plus-jakarta-sans)] text-[14px] text-[#124336] placeholder:text-[#124336]/60 focus:outline-none focus:ring-2 focus:ring-[#5aa89a]";
 
 export function ContactSection() {
   const [form, setForm] = useState<ContactFormState>(initialState);

@@ -68,7 +68,7 @@ export function ServicesSection() {
 
               <a
                 href={service.href}
-                className="mt-[20px] inline-block self-center font-[family-name:var(--font-montserrat)] text-[14px] font-bold uppercase tracking-[1px] text-[#124336] transition-colors duration-300 hover:text-[#3bdbb1]"
+                className="mt-[20px] inline-block self-center font-[family-name:var(--font-montserrat)] text-[14px] font-bold uppercase tracking-[1px] text-[#124336] transition-colors duration-300 hover:text-[#5aa89a]"
               >
                 – Read more –
               </a>

@@ -13,7 +13,7 @@ export function ExpertiseApproach() {
             style={{
               fontSize: "15px",
               fontWeight: 500,
-              color: "#3bdbb1",
+              color: "#5aa89a",
               letterSpacing: "3px",
               marginBottom: "16px",
             }}

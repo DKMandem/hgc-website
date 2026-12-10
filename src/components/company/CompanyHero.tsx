@@ -36,7 +36,7 @@ export function CompanyHero() {
               style={{ letterSpacing: "-2px", marginTop: "16px" }}
             >
               <span style={{ color: "#fff" }}>{"Elevating Your "}</span>
-              <span style={{ color: "#3bdbb1" }}>Talent Strategy</span>
+              <span style={{ color: "#5aa89a" }}>Talent Strategy</span>
             </h2>
 
             <p
@@ -94,7 +94,7 @@ export function CompanyHero() {
               href="/company#team"
               className="inline-flex items-center gap-[10px] font-sans uppercase transition-transform duration-300 hover:scale-110"
               style={{
-                backgroundColor: "#3bdbb1",
+                backgroundColor: "#5aa89a",
                 color: "#fff",
                 padding: "15px 30px",
                 borderRadius: "20px",

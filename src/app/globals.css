@@ -190,6 +190,11 @@
   from { transform: scale(1); }
   to { transform: scale(1.1); }
 }
+/* Testimonials: fills the active company's bar while its testimonial is showing */
+@keyframes testimonial-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
 @utility oz-fade-in { animation: oz-fade-in 0.8s ease-out both; }
 @utility oz-fade-in-up { animation: oz-fade-in-up 0.8s ease-out both; }

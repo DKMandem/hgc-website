@@ -133,7 +133,7 @@ export function ConnectHero() {
               href="#more"
               className="inline-flex items-center gap-[10px] font-sans uppercase transition-transform duration-300 hover:scale-110"
               style={{
-                backgroundColor: "#3bdbb1",
+                backgroundColor: "#5aa89a",
                 color: "#fff",
                 padding: "15px 30px",
                 borderRadius: "20px",

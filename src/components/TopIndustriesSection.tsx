@@ -29,7 +29,7 @@ export function TopIndustriesSection() {
           className="text-center font-[family-name:var(--font-montserrat)] text-[40px] font-bold text-[#124336] xl:text-[48px]"
           style={{ letterSpacing: "-2px" }}
         >
-          Top <span className="text-[#3bdbb1]">Industries</span> We Work With
+          Top <span className="text-[#5aa89a]">Industries</span> We Work With
         </h2>
 
         <div className="mt-[56px] grid grid-cols-1 gap-[28px] sm:grid-cols-2 lg:grid-cols-3">

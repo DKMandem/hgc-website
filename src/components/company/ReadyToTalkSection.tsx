@@ -13,7 +13,7 @@ export function ReadyToTalkSection() {
         </h3>
         <p className="mt-[20px] text-center font-sans text-[56px] font-extralight leading-[61.6px] tracking-[-2px] text-white lg:text-[88px] lg:leading-[92px]">
           Change starts with a{" "}
-          <span style={{ color: "#3bdbb1" }}>conversation</span>.
+          <span style={{ color: "#5aa89a" }}>conversation</span>.
         </p>
       </div>
     </section>

@@ -33,7 +33,7 @@ export function HeroSection() {
             style={{ letterSpacing: "-2px" }}
           >
             <span style={{ color: "#fff" }}>{"Great Companies are built by "}</span>
-            <span style={{ color: "#3bdbb1" }}>Great People</span>
+            <span style={{ color: "#5aa89a" }}>Great People</span>
           </h3>
 
           <p
@@ -77,7 +77,7 @@ export function HeroSection() {
             href="/company/"
             className="oz-hero-btn inline-flex items-center gap-[10px] font-sans uppercase"
             style={{
-              backgroundColor: "#3bdbb1",
+              backgroundColor: "#5aa89a",
               color: "#fff",
               padding: "15px 30px",
               borderRadius: "20px",

@@ -152,7 +152,7 @@ function ImpactText({ text, highlight }: { text: string; highlight?: string }) {
   return (
     <>
       {before}
-      <span style={{ color: "#3bdbb1", fontWeight: 700 }}>{highlight}</span>
+      <span style={{ color: "#5aa89a", fontWeight: 700 }}>{highlight}</span>
       {after}
     </>
   );
@@ -261,7 +261,7 @@ export function ExpertiseServices() {
                 highlight={service.taglineHighlight}
               />
             </h3>
-            <hr className="mx-auto my-[24px] w-[80px] border-0 border-t-[2px] border-[#3bdbb1]" />
+            <hr className="mx-auto my-[24px] w-[80px] border-0 border-t-[2px] border-[#5aa89a]" />
           </div>
 
           <div className="w-full">
@@ -297,7 +297,7 @@ export function ExpertiseServices() {
                 <div
                   className="font-sans text-center"
                   style={{
-                    backgroundColor: "#3bdbb1",
+                    backgroundColor: "#5aa89a",
                     color: "#124336",
                     padding: "20px 26px",
                     fontSize: "18px",
@@ -336,7 +336,7 @@ export function ExpertiseServices() {
                             width: "9px",
                             height: "9px",
                             borderRadius: "50%",
-                            backgroundColor: "#3bdbb1",
+                            backgroundColor: "#5aa89a",
                           }}
                         />
                         {point}

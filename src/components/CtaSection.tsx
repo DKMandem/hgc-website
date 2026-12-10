@@ -13,7 +13,7 @@ export function CtaSection() {
         </h3>
         <p className="mt-[20px] text-center font-sans text-[36px] font-extralight leading-[40px] tracking-[-1px] text-white sm:text-[48px] sm:leading-[54px] sm:tracking-[-2px] lg:text-[88px] lg:leading-[92px]">
           Change starts with a{" "}
-          <span style={{ color: "#3bdbb1" }}>conversation</span>.
+          <span style={{ color: "#5aa89a" }}>conversation</span>.
         </p>
       </div>
     </section>

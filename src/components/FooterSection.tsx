@@ -50,10 +50,10 @@ const socialLinks: ReadonlyArray<{
 ];
 
 const headingClass =
-  "mb-[16px] font-sans text-[18px] font-bold text-[#3bdbb1]";
+  "mb-[16px] font-sans text-[18px] font-bold text-[#5aa89a]";
 
 const linkClass =
-  "font-sans text-[14px] leading-[28px] text-white/[0.82] no-underline whitespace-pre-line transition-colors duration-200 ease-[ease] hover:text-[#3bdbb1]";
+  "font-sans text-[14px] leading-[28px] text-white/[0.82] no-underline whitespace-pre-line transition-colors duration-200 ease-[ease] hover:text-[#5aa89a]";
 
 export function FooterSection() {
   return (
@@ -134,7 +134,7 @@ export function FooterSection() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="text-white/60 transition-colors duration-200 ease-[ease] hover:text-[#3bdbb1]"
+                  className="text-white/60 transition-colors duration-200 ease-[ease] hover:text-[#5aa89a]"
                   {...(isLocal
                     ? {}
                     : { target: "_blank", rel: "noopener noreferrer" })}
