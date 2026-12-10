@@ -1,23 +1,26 @@
 "use client";
 
-import { useState, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Testimonial = {
-  /** Short version shown in the banner. */
+  /** Short version shown in the banner. If it equals `quote`, no "Read more" button is shown. */
   excerpt: string;
-  /** Full testimonial, shown under "Read more". */
+  /** Full testimonial, shown under "Read more". Separate paragraphs with a blank line. */
   quote: string;
-  /** Shown bold, before the dash. */
-  role: string;
-  /** Shown light, after the dash. Also the label in "Companies we work with". */
-  company: string;
-  meta: string;
+  /** Shown bold, before the dash (person's name, or their role if anonymous). */
+  name: string;
+  /** Shown light, after the dash (job title, or company type if anonymous). */
+  title: string;
+  /** Sand tan line under the name: company name or company size. */
+  detail?: string;
+  /** Label in the "Companies we work with" row. */
+  label: string;
   /** Photo shown on the right side of the banner. */
   image: string;
-  /** Optional company logo: shown beside the name in "Companies we work with" and after the name line in the banner. */
+  /** Optional company logo: shown beside the label in the row and after the name line in the banner. */
   logo?: string;
   /** Where the quote band sits, so the banner changes shape as it rotates (like yer-usa.com). */
   layout: Layout;
@@ -50,37 +53,99 @@ const LAYOUTS: Record<Layout, { spacer: string; band: string; curve: string }> =
 const TESTIMONIALS: Testimonial[] = [
   {
     excerpt:
-      "Berg Hansen is an exceptionally thorough and conscientious search partner… we recommend them without hesitation.",
+      "(Camilla)… is the most thorough and conscientious recruiter I know… I can highly recommend her without hesitation.",
     quote:
-      "Berg Hansen is an exceptionally thorough and conscientious search partner. The team takes the time to deeply understand a company's strategic direction and how a role can create both short- and long-term impact. Their structured methodology consistently identifies not just strong candidates, but outstanding talent. Their professionalism and insight left a lasting impression, and we recommend them without hesitation.",
-    role: "General Manager",
-    company: "Beta Systems",
+      "(Camilla)… is the most thorough and conscientious recruiter I know. (She)… does not just go by a job description but wants to understand the strategic direction of the company and how the role can contribute both short and long term. She has a detailed methodology to identify not just good, but great candidates. That left me very impressed and I can highly recommend her without hesitation.",
+    name: "Gert Adolphsen",
+    title: "Group Vice President & CEO North America",
+    detail: "Beta Systems Software of North America",
+    label: "Beta Systems",
     logo: "/images/logos/beta-systems-mark.png",
-    meta: "700 Employees",
     image: "/images/industry-itanddatacenter.webp",
     layout: "top",
   },
   {
     excerpt:
-      "It has been a pleasure working with Berg Hansen… both the quality of the candidates and the accompanying materials were of a very high standard.",
+      "The team quickly understood the profiles we were looking for—not only in terms of skills and experience, but also personality and cultural fit.",
     quote:
-      "It has been a pleasure working with Berg Hansen… both the quality of the candidates and the accompanying materials were of a very high standard. I also received very positive feedback from the candidates… I particularly appreciated the firm's approach to the entire process. At no point did we feel pressured to make a decision unless it was the right one. The team consistently provided valuable guidance throughout the evaluation of candidates and demonstrated a strong understanding of what constitutes the right profile in alignment with our culture and values. I see Berg Hansen's approach to executive search as highly attractive for companies looking to expand in the U.S. market.",
-    role: "CEO",
-    company: "MedTech Company",
-    meta: "650 Employees",
+      "When we established our U.S. subsidiary just over two years ago, Berg Hansen supported us in recruiting for two very different key positions.\n\nThe team quickly understood the profiles we were looking for—not only in terms of skills and experience, but also personality and cultural fit. It was crucial that the two candidates could work closely together and thrive in a Scandinavian company with strong values, as they would be responsible for driving both the launch and ongoing development of the business.\n\nAs we had no prior experience with recruitment in the U.S., Berg Hansen guided us confidently through the entire process. The team consistently provided valuable guidance throughout the evaluation of candidates, ensuring we made well-informed decisions. Communication was clear and consistent, and any adjustments were handled swiftly and professionally.\n\nWe were very pleased with the outcome—one of the candidates was promoted within just a few months after demonstrating strong performance and readiness for greater responsibility.\n\nI can highly recommend Berg Hansen.",
+    name: "Vibeke Rathmann",
+    title: "People and Culture Manager",
+    detail: "Q-Interline",
+    label: "Q-Interline",
+    image: "/images/industry-foodandbeverage.webp",
+    layout: "center",
+  },
+  {
+    excerpt:
+      "Berg Hansen… truly “gets it” when it comes to understanding the needs of both clients and candidates.",
+    quote:
+      "As a client of Berg Hansen… I’ve been impressed by their ability to recruit top-notch technical and finance talent for us. Over the years, they’ve consistently brought us people who not only have the right skills but also fit right into our team culture. Berg Hansen… truly “gets it” when it comes to understanding the needs of both clients and candidates. Their dedication, insight, and care make them a great partner in the hiring process.",
+    name: "Walter Allen",
+    title: "Vice President of Government Solutions",
+    detail: "CoreLogic",
+    label: "CoreLogic",
+    image: "/images/office-building.jpg",
+    layout: "low",
+  },
+  {
+    excerpt:
+      "Camilla hjalp os med rekruttering for en kritisk lederstilling for vores datterselskab i USA med stor succes.",
+    quote:
+      "Camilla hjalp os med rekruttering for en kritisk lederstilling for vores datterselskab i USA med stor succes. Hun satte sig ind i vores strategiske mål for virksomheden og hvilke krav de stillede til den optimale kandidats profil mht erfaring, baggrund og personlighed. Efter kun 3 uger modtog vi en shortlist af 5 stærke topkandidater, som vi mødte til en yderst relevant case assignment, som gav mig god mulighed for at vurdere, hvordan kandidaterne ville angribe jobbet. Yderst professionel proces med konstante opdateringer undervejs samt tæt kontakt under hele rekrutteringsprocessen. Jeg var dermed i stand til at ansætte en virkelig stærk kandidat, som driver min virksomhed fremad over alle forventninger. I den forbindelse havde jeg også nogle selskabs tekniske spørgsmål, hvortil Camilla henviste mig til Gert. Det kan nogle gange være en udfordring at navigere i det amerikanske system og identificere potentielle faldgruber. Han har tydeligvis meget erfaring på disse områder, og jeg var imponeret af hans grundige rådgivning. Det var en fornøjelse at arbejde sammen med både Camilla og Gert, og jeg kan anbefale dem til andre danske virksomheder.",
+    name: "CEO",
+    title: "Health Care Company",
+    detail: "200 Employees",
+    label: "Health Care Company",
+    image: "/images/handshakelady2.jpg",
+    layout: "top",
+  },
+  {
+    excerpt:
+      "It has been a pleasure working with Berg Hansen…both the quality of the candidates and the accompanying materials were of a very high standard.",
+    quote:
+      "It has been a pleasure working with Berg Hansen…both the quality of the candidates and the accompanying materials were of a very high standard. I also received very positive feedback from the candidates…I particularly appreciated the firm’s approach to the entire process. At no point did we feel pressured to make a decision unless it was the right one. The team consistently provided valuable guidance throughout the evaluation of candidates and demonstrated a strong understanding of what constitutes the right profile in alignment with our culture and values. I see Berg Hansen’s approach to executive search as highly attractive for Danish (Scandinavian) companies looking to expand in the U.S. market.",
+    name: "CEO",
+    title: "MedTech Company",
+    detail: "650 Employees",
+    label: "MedTech Company",
     image: "/images/industry-pharma.jpg",
     layout: "center",
   },
   {
     excerpt:
-      "Camilla hjalp os med rekruttering for en kritisk lederstilling for vores datterselskab i USA med stor succes…",
+      "Berg Hansen… approached each search with a high degree of professionalism and a clear focus on finding the right fit.",
     quote:
-      "Camilla hjalp os med rekruttering for en kritisk lederstilling for vores datterselskab i USA med stor succes…Jeg var dermed i stand til at ansætte en virkelig stærk kandidat, som driver min virksomhed fremad over alle forventninger…jeg (havde) også nogle selskabs tekniske spørgsmål, hvortil Camilla henviste mig til Gert…jeg var imponeret af hans grundige rådgivning. Det var en fornøjelse at arbejde sammen med både Camilla og Gert, og jeg kan anbefale dem til andre virksomheder.",
-    role: "CEO",
-    company: "Health Care Company",
-    meta: "200 Employees",
-    image: "/images/office-building.jpg",
+      "Berg Hansen has completed several searches for our U.S. sales subsidiary, including the recruitment of a Country Manager and a Back Office Manager. They approached each search with a high degree of professionalism and a clear focus on finding the right fit. Their network and ability to identify qualified candidates made the process straightforward for us.",
+    name: "Jacob Libach Nielsen",
+    title: "CEO",
+    detail: "Smartlift",
+    label: "Smartlift",
+    image: "/images/industry-manufactoring.webp",
     layout: "low",
+  },
+  {
+    excerpt:
+      "…Berg Hansen’s fantastic support and talent in finding excellent profiles …I really appreciated the collaboration with Berg Hansen and will definitely reach out if a new search is at the start.",
+    quote:
+      "…Berg Hansen’s fantastic support and talent in finding excellent profiles …I really appreciated the collaboration with Berg Hansen and will definitely reach out if a new search is at the start.",
+    name: "Global Chief Financial Officer",
+    title: "Food and Beverage Manufacturing",
+    detail: "500 Employees",
+    label: "Food & Beverage",
+    image: "/images/handshakepic3vertical.webp",
+    layout: "top",
+  },
+  {
+    excerpt:
+      "(Camilla)… is an excellent recruiter – highly professional, yet also warm and understanding.",
+    quote:
+      "(Camilla)… is an excellent recruiter – highly professional, yet also warm and understanding. She is friendly and follows up promptly, and asks insightful questions to bring out the best in candidates. I appreciate her global experience and deep understanding of different cultures. (Camilla)… is deeply connected to her European roots, is someone I truly appreciate. She is broad-minded, well-educated, and a pleasure to interact with.",
+    name: "Malgorzata (Gosia) Fennell",
+    title: "Candidate",
+    label: "Candidate",
+    image: "/images/company-band.jpg",
+    layout: "center",
   },
 ];
 
@@ -94,7 +159,20 @@ export function TestimonialsSection() {
   const [readMoreOpen, setReadMoreOpen] = useState(false);
   const [readMoreIndex, setReadMoreIndex] = useState(0);
 
+  const rowRef = useRef<HTMLDivElement>(null);
+
   const paused = hovering || focused || readMoreOpen;
+
+  // On phones the company row scrolls sideways: keep the active company in view.
+  useEffect(() => {
+    const row = rowRef.current;
+    const tab = row?.children[active] as HTMLElement | undefined;
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({
+      left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [active]);
   const next = () => setActive((i) => (i + 1) % TESTIMONIALS.length);
 
   const onBlur = (e: FocusEvent<HTMLDivElement>) => {
@@ -116,22 +194,23 @@ export function TestimonialsSection() {
           </h2>
 
           <div
+            ref={rowRef}
             role="tablist"
             aria-label="Choose a testimonial"
-            className="mt-[36px] grid grid-cols-3 gap-[12px] md:gap-[28px]"
+            className="relative -mx-[24px] mt-[36px] flex gap-[16px] overflow-x-auto px-[24px] pb-[4px] [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-x-[28px] md:gap-y-[28px] md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {TESTIMONIALS.map((t, i) => {
               const isActive = i === active;
               return (
                 <button
-                  key={t.company}
+                  key={t.label}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   aria-controls="testimonial-banner"
                   onClick={() => setActive(i)}
                   className={cn(
-                    "flex flex-col items-center px-[4px] pt-[8px] text-center transition-opacity duration-300",
+                    "flex w-[44%] shrink-0 flex-col items-center px-[4px] pt-[8px] text-center transition-opacity duration-300 md:w-auto",
                     isActive ? "opacity-100" : "opacity-45 hover:opacity-80",
                   )}
                 >
@@ -144,7 +223,7 @@ export function TestimonialsSection() {
                         className="h-[30px] w-auto shrink-0 object-contain md:h-[40px]"
                       />
                     )}
-                    {t.company}
+                    {t.label}
                   </span>
 
                   {/* Progress bar: fills while this testimonial is showing, then moves on */}
@@ -179,7 +258,7 @@ export function TestimonialsSection() {
         <div className="grid">
           {TESTIMONIALS.map((t, i) => (
             <Slide
-              key={t.company}
+              key={t.label}
               testimonial={t}
               visible={i === active}
               onReadMore={() => {
@@ -253,15 +332,17 @@ function Slide({
 
       {/* Attribution + Read more */}
       <figcaption className="relative mx-auto flex w-full max-w-[1300px] flex-1 flex-col gap-[28px] px-[24px] pb-[48px] pt-[36px] md:flex-row md:justify-between lg:px-[50px] lg:pb-[56px] lg:pt-[48px]">
-        <div className="flex flex-wrap items-center gap-x-[36px] gap-y-[20px] self-start">
-          <div>
-            <p className="font-[family-name:var(--font-montserrat)] text-[26px] leading-[1.2] text-white lg:text-[40px]">
-              <span className="font-bold">{testimonial.role}</span>
-              <span className="font-light"> - {testimonial.company}</span>
+        <div className="flex flex-wrap items-center gap-x-[36px] gap-y-[20px] self-start md:flex-nowrap">
+          <div className="min-w-0">
+            <p className="font-[family-name:var(--font-montserrat)] text-[24px] leading-[1.25] text-white lg:text-[34px]">
+              <span className="font-bold">{testimonial.name}</span>
+              <span className="font-light"> - {testimonial.title}</span>
             </p>
-            <p className="mt-[12px] font-[family-name:var(--font-montserrat)] text-[16px] font-semibold uppercase tracking-[2px] text-[#c8a97e] lg:text-[18px]">
-              {testimonial.meta}
-            </p>
+            {testimonial.detail && (
+              <p className="mt-[12px] font-[family-name:var(--font-montserrat)] text-[15px] font-semibold uppercase tracking-[2px] text-[#c8a97e] lg:text-[17px]">
+                {testimonial.detail}
+              </p>
+            )}
           </div>
 
           {/* Company logo at the end of the name line, like yer-usa.com */}
@@ -269,19 +350,21 @@ function Slide({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={testimonial.logo}
-              alt={`${testimonial.company} logo`}
-              className="h-[48px] w-auto max-w-[200px] object-contain lg:h-[64px]"
+              alt={`${testimonial.label} logo`}
+              className="h-[48px] w-auto max-w-[200px] shrink-0 object-contain lg:h-[64px]"
             />
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={onReadMore}
-          className="self-start rounded-full bg-white px-[30px] py-[14px] font-[family-name:var(--font-montserrat)] text-[16px] font-semibold text-[#124336] transition-colors hover:bg-[#c8a97e] hover:text-white md:self-end lg:text-[18px]"
-        >
-          Read more
-        </button>
+        {testimonial.excerpt !== testimonial.quote && (
+          <button
+            type="button"
+            onClick={onReadMore}
+            className="shrink-0 self-start whitespace-nowrap rounded-full bg-white px-[30px] py-[14px] font-[family-name:var(--font-montserrat)] text-[16px] font-semibold text-[#124336] transition-colors hover:bg-[#c8a97e] hover:text-white md:self-end lg:text-[18px]"
+          >
+            Read more
+          </button>
+        )}
       </figcaption>
     </figure>
   );
@@ -312,17 +395,25 @@ function ReadMoreDialog({
             Testimonial
           </p>
           <Dialog.Title className="mt-[14px] font-[family-name:var(--font-montserrat)] text-[26px] leading-[1.2] text-white md:text-[32px]">
-            <span className="font-bold">{testimonial.role}</span>
-            <span className="font-light"> - {testimonial.company}</span>
+            <span className="font-bold">{testimonial.name}</span>
+            <span className="font-light"> - {testimonial.title}</span>
           </Dialog.Title>
-          <p className="mt-[8px] font-[family-name:var(--font-montserrat)] text-[14px] font-semibold uppercase tracking-[2px] text-[#c8a97e]">
-            {testimonial.meta}
-          </p>
+          {testimonial.detail && (
+            <p className="mt-[8px] font-[family-name:var(--font-montserrat)] text-[14px] font-semibold uppercase tracking-[2px] text-[#c8a97e]">
+              {testimonial.detail}
+            </p>
+          )}
 
           <span aria-hidden="true" className="my-[24px] block h-[5px] w-[90px] bg-[#c8a97e]" />
 
-          <blockquote className="font-[family-name:var(--font-montserrat)] text-[17px] font-medium leading-[1.65] text-white/90 md:text-[18px]">
-            “{testimonial.quote}”
+          <blockquote className="space-y-[16px] font-[family-name:var(--font-montserrat)] text-[17px] font-medium leading-[1.65] text-white/90 md:text-[18px]">
+            {testimonial.quote.split("\n\n").map((para, i, all) => (
+              <p key={i}>
+                {i === 0 && "“"}
+                {para}
+                {i === all.length - 1 && "”"}
+              </p>
+            ))}
           </blockquote>
         </Dialog.Popup>
       </Dialog.Portal>
