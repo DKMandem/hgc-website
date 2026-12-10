@@ -20,8 +20,12 @@ type Testimonial = {
   label: string;
   /** Photo shown on the right side of the banner. */
   image: string;
-  /** Optional company logo: shown beside the label in the row and after the name line in the banner. */
+  /** Optional company logo: shown in the company row and after the name line in the banner. */
   logo?: string;
+  /** "mark" = icon only (row also shows the label); "wordmark" = logo already spells the name. */
+  logoKind?: "mark" | "wordmark";
+  /** Logo's own colour: "light" logos are darkened on the light row, "dark" logos are whitened on the green banner. */
+  logoTone?: "light" | "dark";
   /** Where the quote band sits, so the banner changes shape as it rotates (like yer-usa.com). */
   layout: Layout;
 };
@@ -61,6 +65,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Beta Systems Software of North America",
     label: "Beta Systems",
     logo: "/images/logos/beta-systems-mark.png",
+    logoKind: "mark",
     image: "/images/industry-itanddatacenter.webp",
     layout: "top",
   },
@@ -73,7 +78,9 @@ const TESTIMONIALS: Testimonial[] = [
     title: "People and Culture Manager",
     detail: "Q-Interline",
     label: "Q-Interline",
-    image: "/images/industry-foodandbeverage.webp",
+    logo: "/images/logos/q-interline-mark.png",
+    logoKind: "mark",
+    image: "/images/testimonials/q-interline-production.jpg",
     layout: "center",
   },
   {
@@ -83,8 +90,11 @@ const TESTIMONIALS: Testimonial[] = [
       "As a client of Berg Hansen… I’ve been impressed by their ability to recruit top-notch technical and finance talent for us. Over the years, they’ve consistently brought us people who not only have the right skills but also fit right into our team culture. Berg Hansen… truly “gets it” when it comes to understanding the needs of both clients and candidates. Their dedication, insight, and care make them a great partner in the hiring process.",
     name: "Walter Allen",
     title: "Vice President of Government Solutions",
-    detail: "CoreLogic",
-    label: "CoreLogic",
+    detail: "CoreLogic (now Cotality)",
+    label: "Cotality",
+    logo: "/images/logos/cotality-white.svg",
+    logoKind: "wordmark",
+    logoTone: "light",
     image: "/images/office-building.jpg",
     layout: "low",
   },
@@ -121,7 +131,10 @@ const TESTIMONIALS: Testimonial[] = [
     title: "CEO",
     detail: "Smartlift",
     label: "Smartlift",
-    image: "/images/industry-manufactoring.webp",
+    logo: "/images/logos/smartlift.webp",
+    logoKind: "wordmark",
+    logoTone: "dark",
+    image: "/images/testimonials/smartlift-us-installation.jpg",
     layout: "low",
   },
   {
@@ -219,11 +232,17 @@ export function TestimonialsSection() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={t.logo}
-                        alt=""
-                        className="h-[30px] w-auto shrink-0 object-contain md:h-[40px]"
+                        alt={t.logoKind === "wordmark" ? t.label : ""}
+                        className={cn(
+                          "w-auto shrink-0 object-contain",
+                          t.logoKind === "wordmark"
+                            ? "h-[22px] max-w-[140px] md:h-[30px] md:max-w-[170px]"
+                            : "h-[30px] md:h-[40px]",
+                          t.logoTone === "light" && "brightness-0",
+                        )}
                       />
                     )}
-                    {t.label}
+                    {!(t.logo && t.logoKind === "wordmark") && t.label}
                   </span>
 
                   {/* Progress bar: fills while this testimonial is showing, then moves on */}
@@ -351,7 +370,13 @@ function Slide({
             <img
               src={testimonial.logo}
               alt={`${testimonial.label} logo`}
-              className="h-[48px] w-auto max-w-[200px] shrink-0 object-contain lg:h-[64px]"
+              className={cn(
+                "w-auto shrink-0 object-contain",
+                testimonial.logoKind === "wordmark"
+                  ? "h-[30px] max-w-[200px] lg:h-[40px] lg:max-w-[240px]"
+                  : "h-[48px] max-w-[200px] lg:h-[64px]",
+                testimonial.logoTone === "dark" && "brightness-0 invert",
+              )}
             />
           )}
         </div>
