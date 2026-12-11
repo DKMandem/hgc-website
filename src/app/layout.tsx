@@ -1,37 +1,13 @@
 import type { Metadata } from "next";
-import {
-  Raleway,
-  Roboto_Slab,
-  Plus_Jakarta_Sans,
-  Montserrat,
-} from "next/font/google";
+import { Mulish } from "next/font/google";
 import "./globals.css";
 
-const raleway = Raleway({
-  variable: "--font-raleway",
+// Mulish (a free look-alike of Avenir Next) is the one typeface for the whole site.
+// It's a variable font, so every weight is available. The older font variables
+// (--font-montserrat etc.) are pointed at it in globals.css.
+const mulish = Mulish({
+  variable: "--font-mulish",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const robotoSlab = Roboto_Slab({
-  variable: "--font-roboto-slab",
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -64,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${raleway.variable} ${robotoSlab.variable} ${plusJakartaSans.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${mulish.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

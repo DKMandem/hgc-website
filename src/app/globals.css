@@ -9,10 +9,10 @@
   --color-foreground: var(--foreground);
 
   /* Brand fonts */
-  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-roboto-slab), ui-serif, Georgia, serif;
-  --font-body: var(--font-roboto-slab), ui-serif, Georgia, serif;
+  --font-sans: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
 
   /* Brand colors */
   --color-navy: var(--navy);
@@ -117,7 +117,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
-    color: #333333;
+    font-weight: 300;
+    color: #000;
   }
   html {
     font-family: var(--font-sans);
@@ -125,6 +126,21 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
+}
+
+/* One typeface everywhere: older font variables used across components all resolve to Mulish. */
+:root {
+  --font-raleway: var(--font-mulish);
+  --font-roboto-slab: var(--font-mulish);
+  --font-plus-jakarta-sans: var(--font-mulish);
+  --font-montserrat: var(--font-mulish);
+}
+
+/* All text is Mulish Light, headlines included, as requested by the client. This overrides
+   the per-element bold/semibold classes and inline weights used across components. */
+body,
+body * {
+  font-weight: 300 !important;
 }
 
 /* === Custom utilities === */
