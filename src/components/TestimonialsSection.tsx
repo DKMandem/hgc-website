@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -155,14 +155,14 @@ const INTERVAL_S = 10;
 
 export function TestimonialsSection() {
   const [active, setActive] = useState(0);
-  const [hovering, setHovering] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [readMoreOpen, setReadMoreOpen] = useState(false);
   const [readMoreIndex, setReadMoreIndex] = useState(0);
 
   const rowRef = useRef<HTMLDivElement>(null);
 
-  const paused = hovering || focused || readMoreOpen;
+  // Keep rotating no matter where the pointer is or what was tapped; only stop while a
+  // "Read more" popup is open, then carry on once it closes.
+  const paused = readMoreOpen;
 
   // On phones the company row scrolls sideways: keep the active company in view.
   useEffect(() => {
@@ -176,17 +176,8 @@ export function TestimonialsSection() {
   }, [active]);
   const next = () => setActive((i) => (i + 1) % TESTIMONIALS.length);
 
-  const onBlur = (e: FocusEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-  };
-
   return (
-    <div
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={onBlur}
-    >
+    <div>
       {/* ── Testimonial picker: click one to jump to its testimonial ── */}
       <section className="bg-[#f1f3f1] px-[24px] pb-[40px] pt-[56px] lg:px-[50px] lg:pb-[48px] lg:pt-[72px]">
         <div className="mx-auto max-w-[1300px]">
@@ -219,13 +210,15 @@ export function TestimonialsSection() {
                     {t.label}
                   </span>
 
-                  {/* Progress bar: fills while this testimonial is showing, then moves on */}
-                  <span className="mt-[14px] block h-[4px] w-full max-w-[220px] overflow-hidden bg-[#124336]/12">
+                  {/* Sand tan line under every company (the active one is full strength via the button's opacity) */}
+                  <span className="mt-[14px] block h-[4px] w-full max-w-[220px] overflow-hidden bg-[#c8a97e]">
+                    {/* Invisible timer: when its animation ends, move to the next testimonial */}
                     {isActive && (
                       <span
                         key={active}
+                        aria-hidden="true"
                         onAnimationEnd={next}
-                        className="block h-full w-full origin-left bg-[#c8a97e] motion-reduce:animate-none"
+                        className="block h-full w-full opacity-0"
                         style={{
                           animation: `testimonial-progress ${INTERVAL_S}s linear forwards`,
                           animationPlayState: paused ? "paused" : "running",
