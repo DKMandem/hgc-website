@@ -76,7 +76,7 @@ export function FooterSection() {
               className="h-[48px] w-auto object-contain object-left"
             />
             <span className="font-sans text-[12px] font-light tracking-[1px] text-white/70">
-              Great companies are built by great people
+              Great Companies are built by Great People
             </span>
           </div>
         </div>
