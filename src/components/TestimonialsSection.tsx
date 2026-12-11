@@ -90,7 +90,7 @@ const TESTIMONIALS: Testimonial[] = [
       "As a client of Berg Hansen… I’ve been impressed by their ability to recruit top-notch technical and finance talent for us. Over the years, they’ve consistently brought us people who not only have the right skills but also fit right into our team culture. Berg Hansen… truly “gets it” when it comes to understanding the needs of both clients and candidates. Their dedication, insight, and care make them a great partner in the hiring process.",
     name: "Walter Allen",
     title: "Vice President of Government Solutions",
-    detail: "CoreLogic (now Cotality)",
+    detail: "Cotality",
     label: "Cotality",
     logo: "/images/logos/cotality-white.svg",
     logoKind: "wordmark",
