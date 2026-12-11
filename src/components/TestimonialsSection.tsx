@@ -149,17 +149,6 @@ const TESTIMONIALS: Testimonial[] = [
     image: "/images/handshakepic3vertical.webp",
     layout: "top",
   },
-  {
-    excerpt:
-      "(Camilla)… is an excellent recruiter – highly professional, yet also warm and understanding.",
-    quote:
-      "(Camilla)… is an excellent recruiter – highly professional, yet also warm and understanding. She is friendly and follows up promptly, and asks insightful questions to bring out the best in candidates. I appreciate her global experience and deep understanding of different cultures. (Camilla)… is deeply connected to her European roots, is someone I truly appreciate. She is broad-minded, well-educated, and a pleasure to interact with.",
-    name: "Malgorzata (Gosia) Fennell",
-    title: "Candidate",
-    label: "Candidate",
-    image: "/images/company-band.jpg",
-    layout: "center",
-  },
 ];
 
 /** How long each testimonial stays on screen before moving to the next (matches the bar animation). */
