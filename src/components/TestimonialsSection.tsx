@@ -154,8 +154,8 @@ const TESTIMONIALS: Testimonial[] = [
     title: "Food and Beverage Manufacturing",
     detail: "500 Employees",
     label: "Food & Beverage",
-    image: "/images/industry-foodandbeverage.webp",
-    imagePosition: "65% center",
+    image: "/images/testimonials/food-beverage-wide.jpg",
+    imagePosition: "left center",
     layout: "top",
   },
 ];
