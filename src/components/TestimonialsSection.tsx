@@ -16,7 +16,7 @@ type Testimonial = {
   title: string;
   /** Sand tan line under the name: company name or company size. */
   detail?: string;
-  /** Label in the "Companies we work with" row. */
+  /** Label in the testimonial picker row. */
   label: string;
   /** Photo shown on the right side of the banner. */
   image: string;
@@ -188,11 +188,11 @@ export function TestimonialsSection() {
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
     >
-      {/* ── Companies we work with: click one to jump to its testimonial ── */}
+      {/* ── Testimonial picker: click one to jump to its testimonial ── */}
       <section className="bg-[#f1f3f1] px-[24px] pb-[40px] pt-[56px] lg:px-[50px] lg:pb-[48px] lg:pt-[72px]">
         <div className="mx-auto max-w-[1300px]">
           <h2 className="text-center font-[family-name:var(--font-montserrat)] text-[34px] font-bold tracking-[-1.5px] text-[#124336] xl:text-[44px]">
-            Companies We Work With
+            Testimonials
           </h2>
 
           <div
