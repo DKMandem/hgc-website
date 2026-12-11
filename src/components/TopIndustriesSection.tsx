@@ -23,7 +23,7 @@ const INDUSTRIES: Industry[] = [
 
 export function TopIndustriesSection() {
   return (
-    <section className="bg-white px-[24px] pb-[80px] pt-[24px] lg:px-[100px] lg:pb-[120px] lg:pt-[36px]">
+    <section className="bg-white px-[24px] pb-[40px] pt-[24px] lg:px-[100px] lg:pb-[48px] lg:pt-[36px]">
       <div className="mx-auto max-w-[1100px]">
         <h2
           className="text-center font-[family-name:var(--font-montserrat)] text-[40px] font-bold text-[#124336] xl:text-[48px]"

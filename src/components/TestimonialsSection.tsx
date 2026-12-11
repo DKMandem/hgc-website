@@ -26,6 +26,8 @@ type Testimonial = {
   logoKind?: "mark" | "wordmark";
   /** "dark" logos are whitened so they stay readable on the green banner. */
   logoTone?: "dark";
+  /** Company LinkedIn page: the company line and logo on the slide link here. */
+  linkedin?: string;
   /** Where the quote band sits, so the banner changes shape as it rotates (like yer-usa.com). */
   layout: Layout;
 };
@@ -65,6 +67,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Beta Systems Software of North America",
     label: "Beta Systems",
     logo: "/images/logos/beta-systems-mark.png",
+    linkedin: "https://www.linkedin.com/company/beta-systems-software-ag",
     logoKind: "mark",
     image: "/images/industry-itanddatacenter.webp",
     layout: "top",
@@ -79,6 +82,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Q-Interline",
     label: "Q-Interline",
     logo: "/images/logos/q-interline-mark.png",
+    linkedin: "https://www.linkedin.com/company/qinterline",
     logoKind: "mark",
     image: "/images/testimonials/q-interline-production.jpg",
     layout: "center",
@@ -93,6 +97,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Cotality",
     label: "Cotality",
     logo: "/images/logos/cotality-white.svg",
+    linkedin: "https://www.linkedin.com/company/cotality",
     logoKind: "wordmark",
     image: "/images/office-building.jpg",
     layout: "low",
@@ -131,6 +136,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Smartlift",
     label: "Smartlift",
     logo: "/images/logos/smartlift.webp",
+    linkedin: "https://www.linkedin.com/company/smartlift-as",
     logoKind: "wordmark",
     logoTone: "dark",
     image: "/images/testimonials/smartlift-us-installation.jpg",
@@ -190,7 +196,7 @@ export function TestimonialsSection() {
   return (
     <div>
       {/* ── Testimonial picker: click one to jump to its testimonial ── */}
-      <section className="bg-[#f1f3f1] px-[24px] pb-[40px] pt-[56px] lg:px-[50px] lg:pb-[48px] lg:pt-[72px]">
+      <section className="bg-[#f5f5f5] px-[24px] pb-[40px] pt-[56px] lg:px-[50px] lg:pb-[48px] lg:pt-[72px]">
         <div className="mx-auto max-w-[1300px]">
           <h2 className="text-center font-[family-name:var(--font-montserrat)] text-[34px] font-bold tracking-[-1.5px] text-[#124336] xl:text-[44px]">
             Testimonials
@@ -214,14 +220,13 @@ export function TestimonialsSection() {
                   onClick={() => setActive(i)}
                   className={cn(
                     "flex w-[44%] shrink-0 flex-col items-center px-[4px] pt-[8px] text-center transition-opacity duration-300 md:w-auto",
-                    isActive ? "opacity-100" : "opacity-45 hover:opacity-80",
                   )}
                 >
-                  <span className="flex min-h-[48px] items-center font-[family-name:var(--font-montserrat)] text-[13px] font-bold uppercase leading-[1.25] tracking-[1px] text-[#124336] md:text-[18px] md:tracking-[2px]">
+                  <span className="flex min-h-[48px] items-center font-[family-name:var(--font-montserrat)] text-[13px] font-bold uppercase leading-[1.25] tracking-[1px] text-black md:text-[18px] md:tracking-[2px]">
                     {t.label}
                   </span>
 
-                  {/* Sand tan line under every company (the active one is full strength via the button's opacity) */}
+                  {/* Sand tan line under every company */}
                   <span
                     aria-hidden="true"
                     className="mt-[14px] block h-[4px] w-full max-w-[220px] bg-[#c8a97e]"
@@ -323,25 +328,49 @@ function Slide({
             </p>
             {testimonial.detail && (
               <p className="mt-[12px] font-[family-name:var(--font-montserrat)] text-[15px] font-semibold uppercase tracking-[2px] text-[#c8a97e] lg:text-[17px]">
-                {testimonial.detail}
+                {testimonial.linkedin ? (
+                  <a
+                    href={testimonial.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-4 transition-colors hover:text-white hover:underline"
+                  >
+                    {testimonial.detail}
+                    <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  testimonial.detail
+                )}
               </p>
             )}
           </div>
 
           {/* Company logo at the end of the name line, like yer-usa.com */}
           {testimonial.logo && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={testimonial.logo}
-              alt={`${testimonial.label} logo`}
+            <a
+              href={testimonial.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={testimonial.linkedin ? undefined : -1}
+              aria-hidden={testimonial.linkedin ? undefined : true}
               className={cn(
-                "w-auto shrink-0 object-contain",
-                testimonial.logoKind === "wordmark"
-                  ? "h-[30px] max-w-[200px] lg:h-[40px] lg:max-w-[240px]"
-                  : "h-[48px] max-w-[200px] lg:h-[64px]",
-                testimonial.logoTone === "dark" && "brightness-0 invert",
+                "shrink-0",
+                testimonial.linkedin && "transition-opacity hover:opacity-80",
               )}
-            />
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={testimonial.logo}
+                alt={`${testimonial.label} logo`}
+                className={cn(
+                  "w-auto shrink-0 object-contain",
+                  testimonial.logoKind === "wordmark"
+                    ? "h-[30px] max-w-[200px] lg:h-[40px] lg:max-w-[240px]"
+                    : "h-[48px] max-w-[200px] lg:h-[64px]",
+                  testimonial.logoTone === "dark" && "brightness-0 invert",
+                )}
+              />
+            </a>
           )}
         </div>
 
