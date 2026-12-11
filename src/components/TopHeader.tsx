@@ -127,8 +127,8 @@ export function TopHeader() {
               const classes = cn(
                 "font-sans text-[13px] font-bold uppercase tracking-[1px] px-[20px] py-[13px] transition-colors duration-200 ease-[ease]",
                 isActive
-                  ? "text-[#042e24]"
-                  : "text-[#042e24]/70 hover:text-[#042e24]",
+                  ? "text-black"
+                  : "text-black hover:text-[#5aa89a]",
               );
               return item.external ? (
                 <a
@@ -194,7 +194,7 @@ export function TopHeader() {
         <nav className="flex flex-col">
           {NAV_ITEMS.map((item) => {
             const classes =
-              "font-sans text-[16px] font-bold uppercase tracking-[1px] text-[#124336] px-[20px] py-[16px]";
+              "font-sans text-[16px] font-bold uppercase tracking-[1px] text-black px-[20px] py-[16px]";
             return item.external ? (
               <a
                 key={item.label}

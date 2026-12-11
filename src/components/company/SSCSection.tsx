@@ -41,7 +41,7 @@ export function SSCSection() {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -59,7 +59,7 @@ export function SSCSection() {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -77,7 +77,7 @@ export function SSCSection() {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -97,7 +97,7 @@ export function SSCSection() {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "0",
               textAlign: "justify",
             }}

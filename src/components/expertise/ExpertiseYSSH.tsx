@@ -32,7 +32,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontWeight: 500,
               lineHeight: "28px",
               letterSpacing: "-0.5px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
             }}
           >
@@ -47,7 +47,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -63,7 +63,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -79,7 +79,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -94,7 +94,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -109,7 +109,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -127,7 +127,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "16px",
               textAlign: "justify",
             }}
@@ -144,7 +144,7 @@ export function ExpertiseYSSH({ reverse = false }: { reverse?: boolean }) {
               fontSize: "18px",
               fontWeight: 300,
               lineHeight: "25.2px",
-              color: "#124336",
+              color: "#000",
               marginBottom: "0",
               textAlign: "justify",
             }}

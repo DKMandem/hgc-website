@@ -73,7 +73,7 @@ export function EPICCCSection() {
                     {v.title}
                   </h3>
                   <p
-                    className="text-[#124336]"
+                    className="text-black"
                     style={{
                       fontFamily: "var(--font-plus-jakarta-sans), sans-serif",
                       fontSize: "16px",

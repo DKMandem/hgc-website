@@ -273,7 +273,7 @@ export function ExpertiseServices() {
                   fontSize: "17px",
                   fontWeight: 300,
                   lineHeight: "26px",
-                  color: "#124336",
+                  color: "#000",
                   marginBottom: i === service.intro.length - 1 ? "0" : "16px",
                   textAlign: "justify",
                 }}
@@ -298,7 +298,7 @@ export function ExpertiseServices() {
                   className="font-sans text-center"
                   style={{
                     backgroundColor: "#5aa89a",
-                    color: "#124336",
+                    color: "#000",
                     padding: "20px 26px",
                     fontSize: "18px",
                     fontWeight: 700,
@@ -325,7 +325,7 @@ export function ExpertiseServices() {
                           fontSize: "15px",
                           fontWeight: 300,
                           lineHeight: "1.5",
-                          color: "#eaf2ec",
+                          color: "#fff",
                         }}
                       >
                         <span

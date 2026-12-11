@@ -29,10 +29,10 @@ const WEB3FORMS_ACCESS_KEY = "eb0d75e9-9107-461e-b227-affbc9f3f9fe";
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 const labelClass =
-  "block text-[12px] font-medium uppercase tracking-[1px] text-[#124336] mb-[6px]";
+  "block text-[12px] font-medium uppercase tracking-[1px] text-black mb-[6px]";
 
 const inputClass =
-  "w-full bg-[#f5f5f5] border-0 rounded-[3px] px-[14px] py-[12px] font-[family-name:var(--font-plus-jakarta-sans)] text-[14px] text-[#124336] placeholder:text-[#124336]/60 focus:outline-none focus:ring-2 focus:ring-[#5aa89a]";
+  "w-full bg-[#f5f5f5] border-0 rounded-[3px] px-[14px] py-[12px] font-[family-name:var(--font-plus-jakarta-sans)] text-[14px] text-black placeholder:text-black/50 focus:outline-none focus:ring-2 focus:ring-[#5aa89a]";
 
 export function ContactSection() {
   const [form, setForm] = useState<ContactFormState>(initialState);
@@ -228,7 +228,7 @@ export function ContactSection() {
                 role="status"
                 aria-live="polite"
                 className={`sm:col-span-2 text-[14px] ${
-                  status === "error" ? "text-red-600" : "text-[#124336]"
+                  status === "error" ? "text-red-600" : "text-black"
                 }`}
               >
                 {feedback}

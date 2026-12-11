@@ -53,7 +53,7 @@ export function WhoDoWePlaceSection() {
                   fontFamily: "var(--font-plus-jakarta-sans), sans-serif",
                   fontSize: "14px",
                   fontWeight: 300,
-                  color: "#124336",
+                  color: "#000",
                   lineHeight: "1.5",
                   marginTop: "10px",
                   marginBottom: "0",

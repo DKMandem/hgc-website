@@ -85,7 +85,7 @@ function MemberCard({ member }: { member: TeamMember }) {
           <h5 className="font-[family-name:var(--font-montserrat)] text-[26px] font-semibold leading-[1.15] tracking-[-0.3px] text-white">
             {member.name}
           </h5>
-          <p className="mt-[12px] font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-medium leading-[1.45] text-white/85">
+          <p className="mt-[12px] font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-medium leading-[1.45] text-white">
             {member.title}
           </p>
 
@@ -93,7 +93,7 @@ function MemberCard({ member }: { member: TeamMember }) {
             <TanBar />
           </div>
 
-          <p className="line-clamp-3 font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-light leading-[24px] text-white/85">
+          <p className="line-clamp-3 font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-light leading-[24px] text-white">
             {member.bio.split("\n\n")[0]}
           </p>
           <Dialog.Trigger className="mt-[6px] self-start font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-semibold text-white underline underline-offset-[3px] transition-colors hover:text-[#c8a97e]">
@@ -127,7 +127,7 @@ function MemberDialog({ member }: { member: TeamMember }) {
           <Dialog.Title className="pr-[40px] font-[family-name:var(--font-montserrat)] text-[28px] font-semibold leading-[1.15] tracking-[-0.3px] text-[#124336]">
             {member.name}
           </Dialog.Title>
-          <p className="mt-[10px] font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-medium text-[#124336]/80">
+          <p className="mt-[10px] font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-medium text-black">
             {member.title}
           </p>
 
@@ -139,7 +139,7 @@ function MemberDialog({ member }: { member: TeamMember }) {
             {member.bio.split("\n\n").map((para, i) => (
               <p
                 key={i}
-                className="font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-light leading-[25px] text-[#2a4a40]"
+                className="font-[family-name:var(--font-plus-jakarta-sans)] text-[15px] font-light leading-[25px] text-black"
               >
                 {para}
               </p>

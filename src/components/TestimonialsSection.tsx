@@ -20,6 +20,8 @@ type Testimonial = {
   label: string;
   /** Photo shown on the right side of the banner. */
   image: string;
+  /** Optional CSS background-position for the photo, to keep a face in frame. */
+  imagePosition?: string;
   /** Optional company logo, shown after the name line in the banner. */
   logo?: string;
   /** "mark" = icon-only logo (shown larger); "wordmark" = logo that spells the name. */
@@ -99,7 +101,7 @@ const TESTIMONIALS: Testimonial[] = [
     logo: "/images/logos/cotality-white.svg",
     linkedin: "https://www.linkedin.com/company/cotality",
     logoKind: "wordmark",
-    image: "/images/office-building.jpg",
+    image: "/images/testimonials/cotality-office.jpg",
     layout: "top",
   },
   {
@@ -111,7 +113,8 @@ const TESTIMONIALS: Testimonial[] = [
     title: "Health Care Company",
     detail: "200 Employees",
     label: "Healthcare",
-    image: "/images/handshakelady2.jpg",
+    image: "/images/testimonials/healthcare-lab.jpg",
+    imagePosition: "75% center",
     layout: "top",
   },
   {
@@ -196,7 +199,7 @@ export function TestimonialsSection() {
   return (
     <div>
       {/* ── Testimonial picker: click one to jump to its testimonial ── */}
-      <section className="bg-[#f5f5f5] px-[24px] pb-[40px] pt-[56px] lg:px-[50px] lg:pb-[48px] lg:pt-[72px]">
+      <section className="bg-[#f1f3f1] px-[24px] pb-[40px] pt-[56px] lg:px-[50px] lg:pb-[48px] lg:pt-[72px]">
         <div className="mx-auto max-w-[1300px]">
           <h2 className="text-center font-[family-name:var(--font-montserrat)] text-[34px] font-bold tracking-[-1.5px] text-[#124336] xl:text-[44px]">
             Testimonials
@@ -294,7 +297,10 @@ function Slide({
       <div
         aria-hidden="true"
         className="absolute inset-y-0 right-0 w-full bg-cover bg-center opacity-25 md:w-[45%] md:opacity-100"
-        style={{ backgroundImage: `url(${testimonial.image})` }}
+        style={{
+          backgroundImage: `url(${testimonial.image})`,
+          backgroundPosition: testimonial.imagePosition,
+        }}
       />
       <div
         aria-hidden="true"
@@ -328,13 +334,13 @@ function Slide({
               <span className="font-light"> - {testimonial.title}</span>
             </p>
             {testimonial.detail && (
-              <p className="mt-[12px] font-[family-name:var(--font-montserrat)] text-[15px] font-semibold uppercase tracking-[2px] text-[#c8a97e] lg:text-[17px]">
+              <p className="mt-[12px] font-[family-name:var(--font-montserrat)] text-[15px] font-semibold uppercase tracking-[2px] text-white lg:text-[17px]">
                 {testimonial.linkedin ? (
                   <a
                     href={testimonial.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline-offset-4 transition-colors hover:text-white hover:underline"
+                    className="underline-offset-4 transition-colors hover:text-[#c8a97e] hover:underline"
                   >
                     {testimonial.detail}
                     <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
@@ -410,7 +416,7 @@ function ReadMoreDialog({
             <X className="h-5 w-5" />
           </Dialog.Close>
 
-          <p className="font-[family-name:var(--font-montserrat)] text-[13px] font-semibold uppercase tracking-[3px] text-[#c8a97e]">
+          <p className="font-[family-name:var(--font-montserrat)] text-[13px] font-semibold uppercase tracking-[3px] text-white">
             Testimonial
           </p>
           <Dialog.Title className="mt-[14px] font-[family-name:var(--font-montserrat)] text-[26px] leading-[1.2] text-white md:text-[32px]">
@@ -418,14 +424,14 @@ function ReadMoreDialog({
             <span className="font-light"> - {testimonial.title}</span>
           </Dialog.Title>
           {testimonial.detail && (
-            <p className="mt-[8px] font-[family-name:var(--font-montserrat)] text-[14px] font-semibold uppercase tracking-[2px] text-[#c8a97e]">
+            <p className="mt-[8px] font-[family-name:var(--font-montserrat)] text-[14px] font-semibold uppercase tracking-[2px] text-white">
               {testimonial.detail}
             </p>
           )}
 
           <span aria-hidden="true" className="my-[24px] block h-[5px] w-[90px] bg-[#c8a97e]" />
 
-          <blockquote className="space-y-[16px] font-[family-name:var(--font-montserrat)] text-[17px] font-medium leading-[1.65] text-white/90 md:text-[18px]">
+          <blockquote className="space-y-[16px] font-[family-name:var(--font-montserrat)] text-[17px] font-medium leading-[1.65] text-white md:text-[18px]">
             {testimonial.quote.split("\n\n").map((para, i, all) => (
               <p key={i}>
                 {i === 0 && "“"}

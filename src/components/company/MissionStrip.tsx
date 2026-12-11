@@ -22,7 +22,7 @@ export function MissionStrip() {
               fontFamily: "var(--font-plus-jakarta-sans), sans-serif",
               fontSize: "20px",
               fontWeight: 300,
-              color: "#124336",
+              color: "#000",
               lineHeight: "1.5",
               margin: 0,
             }}

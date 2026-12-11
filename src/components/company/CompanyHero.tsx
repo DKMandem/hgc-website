@@ -44,7 +44,7 @@ export function CompanyHero() {
               style={{
                 fontSize: "15px",
                 fontWeight: 500,
-                color: "rgb(240,240,240)",
+                color: "#fff",
                 letterSpacing: "3px",
                 marginTop: "32px",
                 marginBottom: "0",

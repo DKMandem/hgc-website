@@ -35,7 +35,7 @@ export function IndustriesSection() {
               fontFamily: "var(--font-plus-jakarta-sans), sans-serif",
               fontSize: "16px",
               fontWeight: 300,
-              color: "#124336",
+              color: "#000",
               marginTop: "16px",
               marginBottom: "0",
               lineHeight: "1.5",
@@ -73,7 +73,7 @@ export function IndustriesSection() {
                   fontFamily: "var(--font-plus-jakarta-sans), sans-serif",
                   fontSize: "16px",
                   fontWeight: 400,
-                  color: "#124336",
+                  color: "#000",
                 }}
               >
                 <CheckCircleIcon className="h-[18px] w-[18px] shrink-0 mr-[10px] text-[#90cc57] mt-[3px]" />

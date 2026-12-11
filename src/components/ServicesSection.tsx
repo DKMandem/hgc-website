@@ -62,13 +62,13 @@ export function ServicesSection() {
                 {service.title}
               </h3>
 
-              <p className="mt-[14px] text-center font-[family-name:var(--font-plus-jakarta-sans)] text-[16px] leading-[26px] text-[#165041]">
+              <p className="mt-[14px] text-center font-[family-name:var(--font-plus-jakarta-sans)] text-[16px] leading-[26px] text-black">
                 {service.description}
               </p>
 
               <a
                 href={service.href}
-                className="mt-[20px] inline-block self-center font-[family-name:var(--font-montserrat)] text-[14px] font-bold uppercase tracking-[1px] text-[#124336] transition-colors duration-300 hover:text-[#5aa89a]"
+                className="mt-[20px] inline-block self-center font-[family-name:var(--font-montserrat)] text-[14px] font-bold uppercase tracking-[1px] text-black transition-colors duration-300 hover:text-[#5aa89a]"
               >
                 – Read more –
               </a>

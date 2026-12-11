@@ -53,7 +53,7 @@ const headingClass =
   "mb-[16px] font-sans text-[18px] font-bold text-[#5aa89a]";
 
 const linkClass =
-  "font-sans text-[14px] leading-[28px] text-white/[0.82] no-underline whitespace-pre-line transition-colors duration-200 ease-[ease] hover:text-[#5aa89a]";
+  "font-sans text-[14px] leading-[28px] text-white no-underline whitespace-pre-line transition-colors duration-200 ease-[ease] hover:text-[#5aa89a]";
 
 export function FooterSection() {
   return (
@@ -75,7 +75,7 @@ export function FooterSection() {
               height={308}
               className="h-[48px] w-auto object-contain object-left"
             />
-            <span className="font-sans text-[12px] font-light tracking-[1px] text-white/70">
+            <span className="font-sans text-[12px] font-light tracking-[1px] text-white">
               Great Companies are built by Great People
             </span>
           </div>
@@ -148,7 +148,7 @@ export function FooterSection() {
       </div>
 
       <div className="mx-auto mt-[30px] max-w-[1140px] border-t border-white/10 pt-[20px]">
-        <p className="pl-[11px] font-sans text-[12px] font-medium text-white/70">
+        <p className="pl-[11px] font-sans text-[12px] font-medium text-white">
           Copyright &copy; 2026 Berg Hansen.
         </p>
       </div>
