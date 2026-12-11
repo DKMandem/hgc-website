@@ -329,9 +329,6 @@ function Slide({
       {/* Quote band */}
       <div className="relative bg-[#0c3429]/85">
         <div className={cn("mx-auto max-w-[1300px] px-[24px] lg:px-[50px]", layout.band)}>
-          <p className="mb-[16px] font-[family-name:var(--font-montserrat)] text-[13px] font-semibold uppercase tracking-[3px] text-[#c8a97e]">
-            Testimonials
-          </p>
           <blockquote className="max-w-[880px] font-[family-name:var(--font-montserrat)] text-[19px] font-semibold leading-[1.45] text-white lg:text-[24px]">
             “{testimonial.excerpt}”
           </blockquote>
