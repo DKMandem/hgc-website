@@ -85,7 +85,7 @@ const TESTIMONIALS: Testimonial[] = [
     linkedin: "https://www.linkedin.com/company/qinterline",
     logoKind: "mark",
     image: "/images/testimonials/q-interline-production.jpg",
-    layout: "center",
+    layout: "top",
   },
   {
     excerpt:
@@ -100,7 +100,7 @@ const TESTIMONIALS: Testimonial[] = [
     linkedin: "https://www.linkedin.com/company/cotality",
     logoKind: "wordmark",
     image: "/images/office-building.jpg",
-    layout: "low",
+    layout: "top",
   },
   {
     excerpt:
@@ -124,7 +124,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "650 Employees",
     label: "MedTech Company",
     image: "/images/industry-pharma.jpg",
-    layout: "center",
+    layout: "top",
   },
   {
     excerpt:
@@ -140,7 +140,7 @@ const TESTIMONIALS: Testimonial[] = [
     logoKind: "wordmark",
     logoTone: "dark",
     image: "/images/testimonials/smartlift-us-installation.jpg",
-    layout: "low",
+    layout: "top",
   },
   {
     excerpt:
@@ -245,8 +245,9 @@ export function TestimonialsSection() {
         aria-label="Testimonials"
         className="relative isolate w-full overflow-clip bg-[#124336]"
       >
-        {/* All slides share one grid cell, so the banner keeps one height and never jumps. */}
-        <div className="grid">
+        {/* All slides share one grid cell, so the banner keeps one height and never jumps.
+            The min height keeps the roomy look under the name line on every slide. */}
+        <div className="grid md:min-h-[480px] lg:min-h-[540px]">
           {TESTIMONIALS.map((t, i) => (
             <Slide
               key={t.label}
