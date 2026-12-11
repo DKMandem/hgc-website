@@ -20,12 +20,12 @@ type Testimonial = {
   label: string;
   /** Photo shown on the right side of the banner. */
   image: string;
-  /** Optional company logo: shown in the company row and after the name line in the banner. */
+  /** Optional company logo, shown after the name line in the banner. */
   logo?: string;
-  /** "mark" = icon only (row also shows the label); "wordmark" = logo already spells the name. */
+  /** "mark" = icon-only logo (shown larger); "wordmark" = logo that spells the name. */
   logoKind?: "mark" | "wordmark";
-  /** Logo's own colour: "light" logos are darkened on the light row, "dark" logos are whitened on the green banner. */
-  logoTone?: "light" | "dark";
+  /** "dark" logos are whitened so they stay readable on the green banner. */
+  logoTone?: "dark";
   /** Where the quote band sits, so the banner changes shape as it rotates (like yer-usa.com). */
   layout: Layout;
 };
@@ -94,7 +94,6 @@ const TESTIMONIALS: Testimonial[] = [
     label: "Cotality",
     logo: "/images/logos/cotality-white.svg",
     logoKind: "wordmark",
-    logoTone: "light",
     image: "/images/office-building.jpg",
     layout: "low",
   },
@@ -216,22 +215,8 @@ export function TestimonialsSection() {
                     isActive ? "opacity-100" : "opacity-45 hover:opacity-80",
                   )}
                 >
-                  <span className="flex min-h-[48px] items-center gap-[10px] font-[family-name:var(--font-montserrat)] text-[13px] font-bold uppercase leading-[1.25] tracking-[1px] text-[#124336] md:gap-[14px] md:text-[18px] md:tracking-[2px]">
-                    {t.logo && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={t.logo}
-                        alt={t.logoKind === "wordmark" ? t.label : ""}
-                        className={cn(
-                          "w-auto shrink-0 object-contain",
-                          t.logoKind === "wordmark"
-                            ? "h-[22px] max-w-[140px] md:h-[30px] md:max-w-[170px]"
-                            : "h-[30px] md:h-[40px]",
-                          t.logoTone === "light" && "brightness-0",
-                        )}
-                      />
-                    )}
-                    {!(t.logo && t.logoKind === "wordmark") && t.label}
+                  <span className="flex min-h-[48px] items-center font-[family-name:var(--font-montserrat)] text-[13px] font-bold uppercase leading-[1.25] tracking-[1px] text-[#124336] md:text-[18px] md:tracking-[2px]">
+                    {t.label}
                   </span>
 
                   {/* Progress bar: fills while this testimonial is showing, then moves on */}
