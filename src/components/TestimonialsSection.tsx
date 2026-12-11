@@ -150,8 +150,8 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-/** How long each testimonial stays on screen before moving to the next (matches the bar animation). */
-const INTERVAL_S = 10;
+/** How long each testimonial stays on screen before moving to the next. */
+const INTERVAL_S = 7;
 
 export function TestimonialsSection() {
   const [active, setActive] = useState(0);
@@ -174,7 +174,18 @@ export function TestimonialsSection() {
       behavior: "smooth",
     });
   }, [active]);
-  const next = () => setActive((i) => (i + 1) % TESTIMONIALS.length);
+
+  // Auto-advance. The timer only starts once the page is interactive (effects run after
+  // hydration), so a slow load can never "miss" the first switch. Clicking a company or
+  // closing Read more restarts the full interval.
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setTimeout(
+      () => setActive((i) => (i + 1) % TESTIMONIALS.length),
+      INTERVAL_S * 1000,
+    );
+    return () => window.clearTimeout(id);
+  }, [active, paused]);
 
   return (
     <div>
@@ -211,21 +222,10 @@ export function TestimonialsSection() {
                   </span>
 
                   {/* Sand tan line under every company (the active one is full strength via the button's opacity) */}
-                  <span className="mt-[14px] block h-[4px] w-full max-w-[220px] overflow-hidden bg-[#c8a97e]">
-                    {/* Invisible timer: when its animation ends, move to the next testimonial */}
-                    {isActive && (
-                      <span
-                        key={active}
-                        aria-hidden="true"
-                        onAnimationEnd={next}
-                        className="block h-full w-full opacity-0"
-                        style={{
-                          animation: `testimonial-progress ${INTERVAL_S}s linear forwards`,
-                          animationPlayState: paused ? "paused" : "running",
-                        }}
-                      />
-                    )}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-[14px] block h-[4px] w-full max-w-[220px] bg-[#c8a97e]"
+                  />
                 </button>
               );
             })}
