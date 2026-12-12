@@ -250,8 +250,8 @@ export function TestimonialsSection() {
         className="relative isolate w-full overflow-clip bg-[#124336]"
       >
         {/* All slides share one grid cell, so the banner keeps one height and never jumps.
-            The min height keeps the roomy look under the name line on every slide. */}
-        <div className="grid md:min-h-[480px] lg:min-h-[540px]">
+            It is sized to match the "Change starts with a conversation" section below. */}
+        <div className="grid lg:min-h-[381px]">
           {TESTIMONIALS.map((t, i) => (
             <Slide
               key={t.label}
@@ -327,7 +327,7 @@ function Slide({
       </div>
 
       {/* Attribution + Read more */}
-      <figcaption className="relative mx-auto flex w-full max-w-[1300px] flex-1 flex-col gap-[28px] px-[24px] pb-[48px] pt-[36px] md:flex-row md:justify-between lg:px-[50px] lg:pb-[56px] lg:pt-[48px]">
+      <figcaption className="relative mx-auto flex w-full max-w-[1300px] flex-1 flex-col gap-[28px] px-[24px] pb-[40px] pt-[32px] md:flex-row md:justify-between lg:px-[50px] lg:pb-[40px] lg:pt-[36px]">
         <div className="flex flex-wrap items-center gap-x-[36px] gap-y-[20px] self-start md:flex-nowrap">
           <div className="min-w-0">
             <p className="font-[family-name:var(--font-montserrat)] text-[24px] leading-[1.25] text-white lg:text-[34px]">
