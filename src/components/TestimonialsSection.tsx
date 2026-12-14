@@ -139,7 +139,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Smartlift",
     label: "Smartlift",
     logo: "/images/logos/smartlift.webp",
-    website: "https://smartlift.com/en",
+    website: "https://smartlift.com/en-us",
     logoKind: "wordmark",
     logoTone: "dark",
     image: "/images/testimonials/smartlift-us-installation.jpg",
