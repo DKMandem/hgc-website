@@ -28,9 +28,7 @@ type Testimonial = {
   logoKind?: "mark" | "wordmark";
   /** "dark" logos are whitened so they stay readable on the green banner. */
   logoTone?: "dark";
-  /** Company LinkedIn page: the company line on the slide links here. */
-  linkedin?: string;
-  /** Company website: the logo on the slide links here. */
+  /** Company website: the company line and logo on the slide link here. */
   website?: string;
   /** Where the quote band sits, so the banner changes shape as it rotates (like yer-usa.com). */
   layout: Layout;
@@ -71,7 +69,6 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Beta Systems Software of North America",
     label: "Beta Systems",
     logo: "/images/logos/beta-systems-mark.png",
-    linkedin: "https://www.linkedin.com/company/beta-systems-software-ag",
     website: "https://www.betasystems.com/",
     logoKind: "mark",
     image: "/images/industry-itanddatacenter.webp",
@@ -87,7 +84,6 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Q-Interline",
     label: "Q-Interline",
     logo: "/images/logos/q-interline-mark.png",
-    linkedin: "https://www.linkedin.com/company/qinterline",
     website: "https://q-interline.com/",
     logoKind: "mark",
     image: "/images/testimonials/q-interline-production.jpg",
@@ -103,7 +99,6 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Cotality",
     label: "Cotality",
     logo: "/images/logos/cotality-white.svg",
-    linkedin: "https://www.linkedin.com/company/cotality",
     website: "https://www.cotality.com/",
     logoKind: "wordmark",
     image: "/images/testimonials/cotality-office.jpg",
@@ -144,7 +139,6 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Smartlift",
     label: "Smartlift",
     logo: "/images/logos/smartlift.webp",
-    linkedin: "https://www.linkedin.com/company/smartlift-as",
     website: "https://smartlift.com/en",
     logoKind: "wordmark",
     logoTone: "dark",
@@ -342,15 +336,15 @@ function Slide({
             </p>
             {testimonial.detail && (
               <p className="mt-[12px] font-[family-name:var(--font-montserrat)] text-[15px] font-semibold uppercase tracking-[2px] text-white lg:text-[17px]">
-                {testimonial.linkedin ? (
+                {testimonial.website ? (
                   <a
-                    href={testimonial.linkedin}
+                    href={testimonial.website}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline-offset-4 transition-colors hover:text-[#c8a97e] hover:underline"
                   >
                     {testimonial.detail}
-                    <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                    <span className="sr-only"> website (opens in a new tab)</span>
                   </a>
                 ) : (
                   testimonial.detail
