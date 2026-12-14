@@ -28,8 +28,10 @@ type Testimonial = {
   logoKind?: "mark" | "wordmark";
   /** "dark" logos are whitened so they stay readable on the green banner. */
   logoTone?: "dark";
-  /** Company LinkedIn page: the company line and logo on the slide link here. */
+  /** Company LinkedIn page: the company line on the slide links here. */
   linkedin?: string;
+  /** Company website: the logo on the slide links here. */
+  website?: string;
   /** Where the quote band sits, so the banner changes shape as it rotates (like yer-usa.com). */
   layout: Layout;
 };
@@ -70,6 +72,7 @@ const TESTIMONIALS: Testimonial[] = [
     label: "Beta Systems",
     logo: "/images/logos/beta-systems-mark.png",
     linkedin: "https://www.linkedin.com/company/beta-systems-software-ag",
+    website: "https://www.betasystems.com/",
     logoKind: "mark",
     image: "/images/industry-itanddatacenter.webp",
     layout: "top",
@@ -85,6 +88,7 @@ const TESTIMONIALS: Testimonial[] = [
     label: "Q-Interline",
     logo: "/images/logos/q-interline-mark.png",
     linkedin: "https://www.linkedin.com/company/qinterline",
+    website: "https://q-interline.com/",
     logoKind: "mark",
     image: "/images/testimonials/q-interline-production.jpg",
     layout: "top",
@@ -100,6 +104,7 @@ const TESTIMONIALS: Testimonial[] = [
     label: "Cotality",
     logo: "/images/logos/cotality-white.svg",
     linkedin: "https://www.linkedin.com/company/cotality",
+    website: "https://www.cotality.com/",
     logoKind: "wordmark",
     image: "/images/testimonials/cotality-office.jpg",
     layout: "top",
@@ -140,6 +145,7 @@ const TESTIMONIALS: Testimonial[] = [
     label: "Smartlift",
     logo: "/images/logos/smartlift.webp",
     linkedin: "https://www.linkedin.com/company/smartlift-as",
+    website: "https://smartlift.com/en",
     logoKind: "wordmark",
     logoTone: "dark",
     image: "/images/testimonials/smartlift-us-installation.jpg",
@@ -356,20 +362,20 @@ function Slide({
           {/* Company logo at the end of the name line, like yer-usa.com */}
           {testimonial.logo && (
             <a
-              href={testimonial.linkedin}
+              href={testimonial.website}
               target="_blank"
               rel="noopener noreferrer"
-              tabIndex={testimonial.linkedin ? undefined : -1}
-              aria-hidden={testimonial.linkedin ? undefined : true}
+              tabIndex={testimonial.website ? undefined : -1}
+              aria-hidden={testimonial.website ? undefined : true}
               className={cn(
                 "shrink-0",
-                testimonial.linkedin && "transition-opacity hover:opacity-80",
+                testimonial.website && "transition-opacity hover:opacity-80",
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={testimonial.logo}
-                alt={`${testimonial.label} logo`}
+                alt={`${testimonial.label} website (opens in a new tab)`}
                 className={cn(
                   "w-auto shrink-0 object-contain",
                   testimonial.logoKind === "wordmark"

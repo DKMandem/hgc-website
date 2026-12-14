@@ -85,7 +85,7 @@ export const team: TeamMember[] = [
     slug: "marcus-honkanen",
     contactButton: true,
     name: "Marcus Honkanen",
-    title: "Executive Search Partner, Europe",
+    title: "Collaborating Partner-Europe",
     img: "/images/team/marcus-headshot.webp",
     aspect: 1.0,
     linkedin: "https://www.linkedin.com/in/marcushonkanen/",
