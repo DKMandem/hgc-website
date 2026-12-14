@@ -139,9 +139,7 @@ const TESTIMONIALS: Testimonial[] = [
     detail: "Smartlift",
     label: "Smartlift",
     logo: "/images/logos/smartlift.webp",
-    // smartlift.com fails to load on some internet providers (their address setup returns an
-    // error), so Smartlift links to its LinkedIn page, which works for everyone.
-    website: "https://www.linkedin.com/company/smartlift-as",
+    website: "https://smartlift.com",
     logoKind: "wordmark",
     logoTone: "dark",
     image: "/images/testimonials/smartlift-us-installation.jpg",
