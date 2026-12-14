@@ -60,6 +60,16 @@ export const team: TeamMember[] = [
     quote: "Great companies are built by great people, our job is to find and secure them.",
   },
   {
+    slug: "anna-berg",
+    contactButton: true,
+    name: "Anna Berg",
+    title: "Collaborating Partner",
+    img: "/images/team/anna-berg-headshot.jpg",
+    aspect: 0.87,
+    // TODO: add Anna's bio, email and LinkedIn when available.
+    bio: "",
+  },
+  {
     slug: "rikke-malmberg",
     name: "Rikke Malmberg",
     title: "Executive Search Consultant",
