@@ -48,8 +48,8 @@ export const team: TeamMember[] = [
     slug: "camilla-berg-hansen",
     name: "Camilla Berg Hansen",
     title: "CEO & Founder",
-    img: "/images/team/camilla-headshot-3.jpg",
-    aspect: 0.87,
+    img: "/images/team/camilla-headshot-4.jpg",
+    aspect: 1.25,
     linkedin: "https://www.linkedin.com/in/camillaberghansen/",
     email: "camilla@berghansen.com",
     schedule: {
