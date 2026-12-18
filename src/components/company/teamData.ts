@@ -120,6 +120,16 @@ export const team: TeamMember[] = [
     logoHeight: 56,
   },
   {
+    slug: "flemming-nielsen",
+    name: "Flemming Nielsen",
+    title: "President and Board Member, Octapharma",
+    advisor: true,
+    img: "/images/team/flemming-nielsen-headshot.jpg",
+    aspect: 1.0,
+    linkedin: "https://www.linkedin.com/in/flemming-nielsen-142758/",
+    bio: "Flemming Nielsen brings more than two decades of life sciences leadership to Berg Hansen, having overseen years of rapid growth and success leading the U.S. business of the Switzerland-based Octapharma Group. As President of Octapharma USA, Flemming has firsthand experience with the commercial, operational and regulatory demands of the U.S. pharmaceutical market. His expertise spans sales and marketing, commercial strategy, product launches and lifecycle management, and civilian and military healthcare policy. He has worked closely with federal bodies such as the U.S. Department of War and Defense Health Agency, and is deeply familiar with the process for securing government grants and emergency use authorizations.\n\nAs a native of Denmark, Flemming understands the strategic and cultural demands facing Danish and Nordic leaders as they establish and scale transatlantic organizations. His current and prior service on the boards of several U.S. healthcare companies and associations informs his perspective on leadership and governance. Flemming’s unique perspectives and experience strengthens Berg Hansen's work with European companies building their U.S. presence, ensuring they hire the most promising talent with confidence.",
+  },
+  {
     slug: "yolanda-nokuri-hegngi",
     contactButton: true,
     name: "Yolanda Nokuri Hegngi",
