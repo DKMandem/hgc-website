@@ -74,7 +74,7 @@ export const team: TeamMember[] = [
     slug: "julia-daniels",
     name: "Julia Daniels",
     title: "Project Manager",
-    img: "/images/team/julia-headshot-5.jpg",
+    img: "/images/team/julia-headshot-6.jpg",
     aspect: 1.0,
     linkedin: "https://www.linkedin.com/in/julia-daniels-17375b198",
     email: "julia@berghansen.com",
